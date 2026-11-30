@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Center Receipts: what big tech says vs. what its own reports show</title>
+<meta name="description" content="Electricity, water and emissions for Google, Meta, Microsoft, Amazon and Apple, taken from their own sustainability reports, with every source linked.">
+<link rel="stylesheet" href="vendor/7.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">data_center_receipts</a>
+  <nav><a href="#scorecard">scorecard</a><a href="#gap">the gap</a><a href="#map">map</a><a href="#xai">xai</a><a href="#water">water</a><a href="#news">news</a><a href="#disclosure">disclosure</a><a href="#act">write to your council</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="window glass active reveal">
+      <div class="title-bar">
+        <div class="title-bar-text">welcome.txt</div>
+        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+      </div>
+      <div class="window-body">
+        <h1>The companies say their data centers run on 100% renewable power. Their own reports show more.</h1>
+        <p class="lede">I read the sustainability reports from Google, Meta, Microsoft, Amazon and Apple and copied out the electricity, water and emissions numbers. Every figure links to its source.</p>
+        <a role="button" class="cta" href="#gap">See the gap</a>
+      </div>
+    </div>
+
+    <figure class="window glass active reveal">
+      <div class="title-bar">
+        <div class="title-bar-text">prineville.jpg</div>
+        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+      </div>
+      <div class="window-body flush">
+        <img class="hero-img" src="images/prineville.jpg" width="1600" height="1068" alt="A long, windowless gray data center building behind juniper trees and dry grass in Prineville, Oregon" fetchpriority="high">
+      </div>
+      <figcaption class="status-bar"><span class="status-bar-field">Meta data center, Prineville, Oregon. This site reported 498,192 tonnes CO2e of location-based Scope 2 emissions in 2024.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="block statband" aria-live="polite">
+    <div class="window glass active">
+      <div class="title-bar">
+        <div class="title-bar-text">meta_scope2.exe</div>
+        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+      </div>
+      <div class="window-body stat-body">
+        <div>
+          <p class="stat-label">Meta, 2024, Scope 2 emissions</p>
+          <p class="stat-big" id="heroRatio">...</p>
+        </div>
+        <p class="stat-sub" id="heroSub">Loading the numbers from the company reports.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="scorecard" class="block">
+    <div class="window glass active">
+      <div class="title-bar">
+        <div class="title-bar-text">scorecard.xls</div>
+        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+      </div>
+      <div class="window-body">
+        <div class="block-head">
+          <h2>The scorecard</h2>
+          <p>Figures copied from each company's own report. A dash means I could not find that number in the report text, so it is worth asking the company for it.</p>
+        </div>
+        <div class="table-wrap">
+          <div id="scoreSkeleton" class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div id="scoreTable" role="table" aria-label="Company scorecard" hidden></div>
+          <p id="loadError" class="error" role="alert" hidden>The data file did not load. If you opened this page straight from a folder, serve it with a local web server instead (for example, run <code>python -m http.server</code> in this folder).</p>
+        </div>
+        <p class="fineprint">Years differ: Google 2025, Meta 2024, Microsoft FY25 (ends June 2025). Google and Microsoft report whole-company numbers, not data centers alone. Google's energy figure is total energy including fuel, not electricity only. Amazon's water number is withdrawal, not consumption.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gap" class="block gap">
+    <div class="window glass active">
+      <div class="title-bar">
+        <div class="title-bar-text">the_gap.exe</div>
+        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+      </div>
+      <div class="window-body">
+        <div class="block-head">
+          <h2>Same electricity, two very different carbon numbers</h2>
+          <p>Companies report Scope 2 emissions two ways. <strong>Location-based</strong> counts the carbon in the grid where the data center actually sits. <strong>Market-based</strong> subtracts renewable certificates the company bought, wherever they were generated. Bars are on the same linear scale.</p>
+        </div>
+        <div class="gap-chart" id="gapChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="block">
+    <div class="window glass active">
+      <div class="title-bar">
+        <div class="title-bar-text">map.exe</div>
+        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+      </div>
+      <div class="window-body">
+        <div class="block-head">
+          <h2>Where the carbon is</h2>
+          <p>Meta is the only company here that reports emissions for each data center. Every one of its 18 owned sites reports <strong>zero</strong> market-based Scope 2 emissions in 2024, and between 5 thousand and 666 thousand tonnes on the location-based method. Bubble size shows location-based tonnes of CO2e.</p>
+        </div>
+        <div class="map-grid">
+          <div class="map-wrap">
+            <div class="map-tabs" role="group" aria-label="Map region"><button type="button" data-view="us">United States</button><button type="button" data-view="eu">Europe</button><button type="button" data-view="world">World</button></div>
+            <div id="sitemap" role="application" aria-label="Map of Meta data centers"></div>
+          </div>
+          <ol class="sitelist" id="siteList" aria-label="Meta data centers ranked by location-based emissions"></ol>
+        </div>
+        <p class="fineprint" id="mapNote">Pin positions are approximate city-level locations I added, not coordinates from Meta. Microsoft also publishes site-level electricity and water, but its table was too jumbled to read reliably, so I have not mapped it yet. Google, Amazon and Apple did not publish site-level figures in the documents I read. The orange pins are xAI's Memphis-area sites. They mark where gas turbines were permitted, not emissions, because I found no emissions figures from xAI.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="xai" class="block">
+    <div class="window glass active">
+      <div class="title-bar">
+        <div class="title-bar-text">xai_colossus.log</div>
+        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+      </div>
+      <div class="window-body">
+        <div class="block-head">
+          <h2>Elon Musk's xAI: what is on the public record</h2>
+          <p>I found no sustainability report from xAI, so there are no company numbers to compare. What exists is permit records and legal filings about the gas turbines that power its Colossus data centers. These come from regulators and from reporting about them, not from xAI.</p>
+        </div>
+        <div class="facts">
+          <div class="fact">
+            <h3>Memphis, Tennessee <small class="na">Colossus 1</small></h3>
+            <dl>
+              <dt>Permit</dt><dd>Shelby County Health Department permitted 15 gas turbines (Solar SMT-130), up to <b>247 MW</b>, on about July 2, 2025.</dd>
+              <dt>Emission limits</dt><dd>Rolling 12 months: 87 tons NOx, 94 tons carbon monoxide, 85 tons VOCs, 73 tons particulates, nearly 14 tons hazardous air pollutants.</dd>
+              <dt>Dispute</dt><dd>The Southern Environmental Law Center said xAI had run as many as <b>35</b> turbines without permits, and said it would sue under the Clean Air Act on behalf of the NAACP.</dd>
+            </dl>
+            <p class="fineprint">Source: <a href="https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center" rel="noopener">TechCrunch, July 3, 2025</a>.</p>
+          </div>
+          <div class="fact">
+            <h3>Southaven, Mississippi <small class="na">powers Colossus 2</small></h3>
+            <dl>
+              <dt>Permit</dt><dd>Mississippi regulators approved <b>41</b> gas turbines on March 10, 2026, to power xAI's Colossus 2 data center in Memphis.</dd>
+              <dt>Dispute</dt><dd>SELC says up to <b>27</b> unpermitted turbines were already running there, which it says violates the Clean Air Act, and that the permit likely underestimates pollution. Mississippi's agency said the existing turbines have pollution controls. SELC disputes that.</dd>
+            </dl>
+            <p class="fineprint">Source: <a href="https://www.selc.org/press-releases/mississippi-regulators-rubber-stamp-air-permit-for-xai-power-plant-ignoring-overwhelming-public-pushback/" rel="noopener">Southern Environmental Law Center, March 10, 2026</a>. SELC is a party to the dispute.</p>
+          </div>
+        </div>
+        <p class="fineprint">Water: I found no figure from xAI for either site. Electricity: the permits cap what the turbines may emit, but they are not xAI's total electricity use, which I could not find either.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="block">
+    <div class="window glass active">
+      <div class="title-bar">
+        <div class="title-bar-text">news.feed</div>
+        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+      </div>
+      <div class="window-body">
+        <div class="block-head">
+          <h2>Latest data center news</h2>
+          <p>Pulled live from Hacker News each time you open this page, then every five minutes while it stays open. These are links people submitted, not stories I picked or checked.</p>
+        </div>
+        <div class="map-tabs news-tabs" role="group" aria-label="News topic"><button type="button" data-q="all" aria-pressed="true">All data centers</button><button type="button" data-q="xai" aria-pressed="false">xAI and Colossus</button><button type="button" id="newsRefresh">Refresh</button></div>
+        <div id="newsSkeleton" class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <ol id="newsList" class="newslist" aria-live="polite" hidden></ol>
+        <p id="newsStatus" class="fineprint" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="water" class="block water">
+    <div class="window glass active">
+      <div class="title-bar">
+        <div class="title-bar-text">water.log</div>
+        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+      </div>
+      <div class="window-body">
+        <div class="block-head">
+          <h2>Water use</h2>
+          <p>Cooling water is reported differently by every company, so these figures cannot be ranked against each other.</p>
+        </div>
+        <figure class="banner">
+          <img src="images/cooling-tower.jpg" width="1600" height="1200" loading="lazy" alt="Rows of large cooling fans on a steel rooftop platform at a data center">
+          <figcaption>Rooftop cooling equipment at a data center. How much water a site uses depends on its cooling design.</figcaption>
+        </figure>
+        <div class="waterlist" id="waterGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="disclosure" class="block">
+    <div class="window glass active">
+      <div class="title-bar">
+        <div class="title-bar-text">disclosure.txt</div>
+        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+      </div>
+      <div class="window-body">
+        <div class="block-head">
+          <h2>What each company discloses</h2>
+          <p>What each company published, based on the documents I read. "Not found" means the figure was not in those documents, which is a fair thing to ask about.</p>
+        </div>
+        <figure class="banner wide">
+          <img src="images/council-bluffs.jpg" width="1600" height="900" loading="lazy" alt="Aerial view at sunset of a large data center with rooftop cooling units beside a lake in Council Bluffs, Iowa">
+          <figcaption>Google data center, Council Bluffs, Iowa. Google did not publish figures for individual sites in the documents I read.</figcaption>
+        </figure>
+        <div class="matrix" id="matrix"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="act" class="block act">
+    <div class="act-grid">
+      <div class="window glass active">
+        <div class="title-bar">
+          <div class="title-bar-text">letter.doc</div>
+          <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+        </div>
+        <div class="window-body">
+          <div class="block-head">
+            <h2>Write to your council</h2>
+            <p>Fill in the brackets, send the letter to your city or county council, and share this page with someone who lives near a data center.</p>
+          </div>
+          <label for="letter">Template letter</label>
+          <textarea id="letter" rows="14" spellcheck="true"></textarea>
+          <div class="cta-row">
+            <button class="primary" id="copyBtn" type="button">Copy letter</button>
+            <button id="shareBtn" type="button">Share this page</button>
+          </div>
+          <p id="copyMsg" class="note" role="status"></p>
+        </div>
+      </div>
+      <div class="window glass active">
+        <div class="title-bar">
+          <div class="title-bar-text">asks.txt</div>
+          <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+        </div>
+        <div class="window-body">
+          <figure class="banner tall">
+            <img src="images/roof.jpg" width="1600" height="1200" loading="lazy" alt="Aerial view of a large data center roof covered in rows of cooling units, with a construction site behind it">
+            <figcaption>A single data center roof, seen from above, with a second building under construction behind it.</figcaption>
+          </figure>
+          <ul class="asks">
+            <li><b>Ask for site-level numbers.</b> Annual electricity and water for the specific facility, not company averages.</li>
+            <li><b>Ask for location-based emissions</b> next to any "100% renewable" claim.</li>
+            <li><b>Ask where the water comes from</b> and whether the site sits in a water-stressed basin.</li>
+            <li><b>Ask what happens to your power bill</b> if the facility's demand outgrows the grid.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="window glass active">
+    <div class="title-bar">
+      <div class="title-bar-text">sources.txt</div>
+      <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+    </div>
+    <div class="window-body">
+      <h3>Sources</h3>
+      <ul id="sources"></ul>
+      <h3 class="foot-sub">Photo credits</h3>
+      <ul class="credits">
+        <li>Page background: <a href="https://commons.wikimedia.org/wiki/File:Suchawa_farmland_(Unsplash).jpg" rel="noopener">Suchawa farmland</a>, freestocks, CC0.</li>
+        <li>Prineville: Gary Halvorson, Oregon State Archives, <a href="https://commons.wikimedia.org/wiki/File:Facebook,_Highway_126,_Prineville_-_DPLA_-_fd9c0cae95b43c5864c55d3eef1bf5a6.jpg" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener">CC BY 4.0</a>.</li>
+        <li>Council Bluffs: Chad Davis, <a href="https://commons.wikimedia.org/wiki/File:Google_Data_Center,_Council_Bluffs_Iowa_(49062863796).jpg" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener">CC BY 2.0</a>. Resized.</li>
+        <li>Cooling equipment: Rsparks3, <a href="https://commons.wikimedia.org/wiki/File:Data_center_cooling_tower.jpg" rel="noopener">Wikimedia Commons</a>, CC0.</li>
+        <li>Data center roof: Rsparks3, <a href="https://commons.wikimedia.org/wiki/File:Data_center_roof.jpg" rel="noopener">Wikimedia Commons</a>, CC0.</li>
+      </ul>
+      <p class="fineprint">Built for a course project on a more sustainable internet. Numbers were read from the company documents listed above; where a table was hard to read, it is flagged in the data file. Map tiles from OpenStreetMap contributors. Window styling from <a href="https://khang-nd.github.io/7.css/" rel="noopener">7.css</a> (MIT).</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>

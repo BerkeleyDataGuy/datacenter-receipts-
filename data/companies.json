@@ -1,0 +1,87 @@
+{
+  "_note": "Only values read directly from the company's own published data. null = not yet verified. Never fill from memory or secondary articles.",
+  "companies": [
+    {
+      "name": "Google (Alphabet)",
+      "year": 2025,
+      "electricity_mwh": null,
+      "total_energy_mwh": 44046500,
+      "water_consumption_million_gal": 10869,
+      "water_withdrawal_million_gal": 14689,
+      "scope2_location_tco2e": 15148700,
+      "scope2_market_tco2e": 2815000,
+      "renewable_match_pct_claim": 100,
+      "source_url": "https://sustainability.google/files/6b09a7cbecbf228f4d30ad089301578eb599425e/alphabet-fy2025-environmental-indicators-assurance-letter.pdf",
+      "source_note": "EY-assured Schedule of Select Environmental Metrics, FY ended Dec 31 2025. Company-wide (not data-center only). Total energy includes fuel, not just electricity."
+    },
+    {
+      "name": "Meta",
+      "year": 2024,
+      "electricity_mwh": 18423634,
+      "water_consumption_megaliters": 3123,
+      "data_centers_water_consumption_megaliters": 2974,
+      "water_consumption_cross_check": "DC 2,974 + offices 149 = 3,123 ML (2024); same identity holds for 2023 and 2022 columns",
+      "scope2_location_tco2e": 5967348,
+      "scope2_market_tco2e": 1358,
+      "data_centers_scope2_location_tco2e": 5862614,
+      "data_centers_scope2_market_tco2e": 135,
+      "source_url": "https://sustainability.atmeta.com/asset/2025-environmental-data-index",
+      "source_note": "2025 Environmental Data Index, FY2024. Scope 2 'total facilities'. Water table did not parse reliably; verify by hand before publishing."
+    },
+    {
+      "name": "Microsoft",
+      "year": 2025,
+      "fiscal_year_note": "FY25 (Microsoft's fiscal year ends June 30)",
+      "total_emissions_yoy_pct": 25,
+      "scope2_share_of_total_emissions_pct_market": 13,
+      "scope2_share_prior_year_pct": 2,
+      "water_replenished_m3": 14200000,
+      "renewable_match_pct_claim": 100,
+      "electricity_mwh": 37026353,
+      "scope2_location_tco2e": 12030556,
+      "scope2_market_tco2e": 2707428,
+      "scope2_location_fy24_tco2e": 9955368,
+      "water_consumption_megaliters": 5096,
+      "water_withdrawal_megaliters": 13266,
+      "fact_sheet_url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+      "verify_by_hand": "Water withdrawal row (13,266 ML) comes from a scrambled table; consumption 5,096 ML and electricity are clearer. Company-wide, not datacenter-only.",
+      "source_url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Sustainability-Report-PDF.pdf",
+      "source_note": "2026 Environmental Sustainability Report (FY25). Text states these figures. Absolute electricity, water and Scope 2 tonnes are only in charts/the separate Data Fact Sheet, so left null. Scope 2 share is market-based; Microsoft says it stopped using unbundled RECs."
+    },
+    {
+      "name": "Amazon",
+      "year": 2025,
+      "data_center_water_withdrawn_liters": 9400000000,
+      "data_center_wue_l_per_kwh": 0.12,
+      "water_positive_progress_pct": 75,
+      "renewable_match_pct_claim": 100,
+      "electricity_mwh": null,
+      "scope2_location_tco2e": null,
+      "source_url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+      "source_note": "2025 Sustainability Report p.14: data centers withdrew 9.4B liters (withdrawal, not consumption; 22% in high/extremely-high stress regions). Report text gave no total electricity MWh; none found."
+    },
+    {
+      "name": "Apple",
+      "year": 2025,
+      "owned_data_centers": 8,
+      "all_owned_data_centers_aws_certified": true,
+      "renewable_match_pct_claim": 100,
+      "corporate_freshwater_replenished_pct": 55,
+      "electricity_mwh": null,
+      "water_consumption": null,
+      "source_url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+      "source_note": "2026 Environmental Progress Report. Qualitative claims only; data-center-specific electricity/water not separated from corporate totals in the text, so numbers left null. 'AWS' here = Alliance for Water Stewardship, not Amazon."
+    },
+    {
+      "name": "xAI (Elon Musk)",
+      "year": null,
+      "electricity_mwh": null,
+      "water_consumption": null,
+      "scope2_location_tco2e": null,
+      "scope2_market_tco2e": null,
+      "source_label": "Reporting",
+      "source_url": "https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center",
+      "source_note": "No sustainability or environmental report from xAI was found. Facts come from regulator permits as reported by TechCrunch (Jul 3 2025: Shelby County Health Department, 15 Solar SMT-130 turbines, up to 247 MW) and the Southern Environmental Law Center (Mar 10 2026: Mississippi DEQ approved 41 turbines at Southaven; SELC says up to 27 unpermitted turbines were running). Not company-published."
+    }
+  ]
+}

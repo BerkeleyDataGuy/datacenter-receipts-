@@ -1,0 +1,26 @@
+{
+  "_note": "Meta-owned data centers, FY2024. scope2_location_tco2e per facility is read from Meta's 2025 Environmental Data Index, section 1.1 (Market-Based vs. Location-Based). market_based is 0 for every site in 2024. lat/lon are approximate city-level coordinates added by us, NOT from Meta. Cross-check: the 18 sites sum to 4,894,505 t vs 4,894,503 t implied by the report (data centers total 5,862,614 minus leased 933,858 minus other 34,253).",
+  "company": "Meta",
+  "year": 2024,
+  "source_url": "https://sustainability.atmeta.com/asset/2025-environmental-data-index",
+  "sites": [
+    { "name": "Altoona", "region": "Iowa, USA", "lat": 41.65, "lon": -93.46, "scope2_location_tco2e": 666434 },
+    { "name": "Clonee", "region": "Ireland", "lat": 53.41, "lon": -6.44, "scope2_location_tco2e": 312427 },
+    { "name": "DeKalb", "region": "Illinois, USA", "lat": 41.93, "lon": -88.75, "scope2_location_tco2e": 154732 },
+    { "name": "Eagle Mountain", "region": "Utah, USA", "lat": 40.31, "lon": -112.01, "scope2_location_tco2e": 321585 },
+    { "name": "Forest City", "region": "North Carolina, USA", "lat": 35.33, "lon": -81.87, "scope2_location_tco2e": 144104 },
+    { "name": "Fort Worth", "region": "Texas, USA", "lat": 32.76, "lon": -97.33, "scope2_location_tco2e": 372728 },
+    { "name": "Gallatin", "region": "Tennessee, USA", "lat": 36.39, "lon": -86.45, "scope2_location_tco2e": 147025 },
+    { "name": "Henrico", "region": "Virginia, USA", "lat": 37.55, "lon": -77.40, "scope2_location_tco2e": 255314 },
+    { "name": "Huntsville", "region": "Alabama, USA", "lat": 34.73, "lon": -86.59, "scope2_location_tco2e": 353862 },
+    { "name": "Kansas City", "region": "Missouri, USA", "lat": 39.10, "lon": -94.58, "scope2_location_tco2e": 12993 },
+    { "name": "Los Lunas", "region": "New Mexico, USA", "lat": 34.81, "lon": -106.73, "scope2_location_tco2e": 385582 },
+    { "name": "Luleå", "region": "Sweden", "lat": 65.58, "lon": 22.15, "scope2_location_tco2e": 5298 },
+    { "name": "Mesa", "region": "Arizona, USA", "lat": 33.42, "lon": -111.83, "scope2_location_tco2e": 8317 },
+    { "name": "New Albany", "region": "Ohio, USA", "lat": 40.08, "lon": -82.81, "scope2_location_tco2e": 216600 },
+    { "name": "Odense", "region": "Denmark", "lat": 55.40, "lon": 10.39, "scope2_location_tco2e": 56596 },
+    { "name": "Prineville", "region": "Oregon, USA", "lat": 44.30, "lon": -120.83, "scope2_location_tco2e": 498192 },
+    { "name": "Sarpy", "region": "Nebraska, USA", "lat": 41.11, "lon": -95.99, "scope2_location_tco2e": 528913 },
+    { "name": "Stanton Springs", "region": "Georgia, USA", "lat": 33.54, "lon": -83.71, "scope2_location_tco2e": 453803 }
+  ]
+}
