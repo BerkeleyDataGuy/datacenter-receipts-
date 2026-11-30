@@ -73,7 +73,7 @@
       "source_note": "2026 Environmental Progress Report. Qualitative claims only; data-center-specific electricity/water not separated from corporate totals in the text, so numbers left null. 'AWS' here = Alliance for Water Stewardship, not Amazon."
     },
     {
-      "name": "xAI (Elon Musk)",
+      "name": "SpaceX and xAI (Musk)",
       "year": null,
       "electricity_mwh": null,
       "water_consumption": null,
@@ -81,7 +81,18 @@
       "scope2_market_tco2e": null,
       "source_label": "Reporting",
       "source_url": "https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center",
-      "source_note": "No sustainability or environmental report from xAI was found. Facts come from regulator permits as reported by TechCrunch (Jul 3 2025: Shelby County Health Department, 15 Solar SMT-130 turbines, up to 247 MW) and the Southern Environmental Law Center (Mar 10 2026: Mississippi DEQ approved 41 turbines at Southaven; SELC says up to 27 unpermitted turbines were running). Not company-published."
+      "source_note": "SpaceX announced it acquired xAI on Feb 3 2026 (Al Jazeera, Data Center Knowledge), so they are one row. No sustainability or environmental report from SpaceX or xAI was found. Facts come from regulator permits as reported by TechCrunch (Jul 3 2025: Shelby County Health Department, 15 Solar SMT-130 turbines, up to 247 MW) and the Southern Environmental Law Center (Mar 10 2026: Mississippi DEQ approved 41 turbines at Southaven; SELC says up to 27 unpermitted turbines were running). Not company-published."
+    },
+    {
+      "name": "Tesla (Musk)",
+      "year": null,
+      "electricity_mwh": null,
+      "water_consumption": null,
+      "scope2_location_tco2e": null,
+      "scope2_market_tco2e": null,
+      "source_label": "Impact report (I could not open it)",
+      "source_url": "https://www.tesla.com/impact",
+      "source_note": "Tesla publishes an annual Impact Report, but tesla.com refused automated reading (HTTP 403), so no Tesla figure has been read or entered. Null here means 'not checked', not 'not published'."
     }
   ]
 }

@@ -122,6 +122,7 @@ button,[role=button]{font-size:1rem}
 
 /* live news */
 .news-tabs{margin-bottom:12px}
+.tag{display:inline-block;padding:0 6px;margin-right:4px;border:1px solid #7f2012;border-radius:2px;background:linear-gradient(#f6a994,#e2553d 45%,#c93a22 45%,#e8664a);color:#fff;font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.04em;text-shadow:0 1px 1px rgba(0,0,0,.35);vertical-align:1px}
 .newslist{list-style:none;margin:0;padding:0;border:1px solid #abadb3;background:#fff}
 .newslist li{padding:11px 14px;border-bottom:1px solid #e8edf0;display:grid;gap:3px}
 .newslist li:last-child{border-bottom:0}
@@ -152,6 +153,7 @@ button,[role=button]{font-size:1rem}
   box-shadow:0 1px 2px rgba(0,0,0,.35),inset 0 -3px 4px rgba(255,255,255,.35)}
 .dot.y i{background:radial-gradient(ellipse 60% 40% at 50% 24%,rgba(255,255,255,.95),transparent),radial-gradient(circle at 50% 100%,#8df08d,#1d8a34 70%)}
 .dot.p i{background:radial-gradient(ellipse 60% 40% at 50% 24%,rgba(255,255,255,.95),transparent),radial-gradient(circle at 50% 100%,#ffe17a,#d08a0c 70%)}
+.dot.u i{background:radial-gradient(ellipse 60% 40% at 50% 24%,rgba(255,255,255,.95),transparent),radial-gradient(circle at 50% 100%,#e3e6e8,#8a9399 70%)}
 .dot.n i{background:radial-gradient(ellipse 60% 40% at 50% 24%,rgba(255,255,255,.95),transparent),radial-gradient(circle at 50% 100%,#ff9c82,#bd2f16 70%)}
 
 /* act */
