@@ -13,7 +13,7 @@ const READ = {
   "Amazon": (c) => ({ short: "Amazon", twh: null, gal: null }),
   "Apple": (c) => ({ short: "Apple", twh: null, gal: null }),
   "SpaceX and xAI (Musk)": () => ({ short: "SpaceX / xAI", twh: null, gal: null }),
-  "Tesla (Musk)": () => ({ short: 'Tesla <small class="na">not checked</small>', twh: null, gal: null }),
+  "Tesla (Musk)": (c) => ({ short: "Tesla", twh: c.electricity_mwh / 1e6, twhNote: "renewable + non-renewable", gal: null }),
 };
 
 // What each company published, judged from the documents we read. y=published, p=partial, n=not found
@@ -24,14 +24,14 @@ const MATRIX = {
   Amazon:    ["n", "p", "n", "n", "y"],
   Apple:     ["n", "n", "n", "n", "y"],
   "SpaceX / xAI": ["n", "n", "n", "n", "n"],
-  Tesla:     ["u", "u", "u", "u", "u"],
+  Tesla:     ["y", "p", "y", "p", "p"],
 };
 const MATRIX_COLS = ["Total electricity", "Water use", "Location-based Scope 2", "Site-level data", "Claims 100% renewable"];
 const LABEL = { y: "Published", p: "Partial", n: "Not found", u: "Not checked" };
 const MATRIX_NOTE = {
   Google: "Total energy only, including fuel", Amazon: "Water is withdrawal only",
   "SpaceX / xAI": "No sustainability report found",
-  Tesla: "Has an Impact Report; I could not open it",
+  Tesla: "Water is manufacturing withdrawal only. Berlin site water. 100% renewable match at Berlin only, 28% at Texas",
 };
 
 function renderScore(list) {
@@ -68,16 +68,16 @@ function renderGap(list) {
 
 function renderWater(list) {
   const by = Object.fromEntries(list.map((c) => [c.name, c]));
-  const g = by["Google (Alphabet)"], m = by.Microsoft, me = by.Meta, a = by.Amazon;
+  const g = by["Google (Alphabet)"], m = by.Microsoft, me = by.Meta, a = by.Amazon, t = by["Tesla (Musk)"];
   const card = (t, big, p) => `<div class="wrow"><h3>${t}</h3><div class="big">${big}</div><p>${p}</p></div>`;
   $("waterGrid").innerHTML = [
     card("Google, consumed, 2025", nf(g.water_consumption_million_gal) + " M gal", `Whole company. Withdrew ${nf(g.water_withdrawal_million_gal)} M gal and returned the rest. It also says it replenishes part of what it uses.`),
     card("Microsoft, consumed, FY25", nf(m.water_consumption_megaliters * ML_TO_MGAL) + " M gal", `${nf(m.water_consumption_megaliters)} ML consumed. It reports replenishing 14.2 million m&sup3;. <small class="na">Not verified: I read a withdrawal figure of ${nf(m.water_withdrawal_megaliters)} ML from a table that was hard to read, so I am not comparing it to the replenished amount.</small>`),
     card("Meta, consumed, 2024", nf(me.water_consumption_megaliters * ML_TO_MGAL) + " M gal", `${nf(me.data_centers_water_consumption_megaliters)} ML of that is at data centers. <small class="na">Not verified: Meta's water table was hard to read. The data center and office figures add up to the total, but I did not check them against the original page, or what Meta counts as consumption.</small>`),
     card("Amazon, withdrawn, 2025", nf(a.data_center_water_withdrawn_liters / 1e6 * ML_TO_MGAL) + " M gal", `Data centers withdrew 9.4 billion liters. This is <b>withdrawal</b>, not consumption, so it is not comparable to the rows above. 22% came from high-stress regions.`),
-    card("SpaceX / xAI, any measure", "not found", `I found no water figure from xAI for its Memphis or Southaven sites, and no sustainability report to look in. <a href="#musk">What is on the public record</a>.`),
+    card("SpaceX / xAI, any measure", "not found", `xAI publishes no water figure and no sustainability report. An xAI engineer told Governing in March 2026 that Colossus's cooling loop needs about 3 million gallons a day, a stated need and not a metered number. <a href="#musk">What is on the public record</a>.`),
     card("Terafab (Tesla and SpaceX), planned", "no volume", `The planned chip plant in Grimes County, Texas would draw from Gibbons Creek Reservoir instead of groundwater, according to SpaceX as reported by Electrek. No volume was stated. Chip plants use a lot of water, so this is worth asking about. <a href="#musk">Details</a>.`),
-    card("Tesla, any measure", "not checked", `Tesla publishes an Impact Report with water data, but its website refused my automated reader, so I have not entered any figure. I would rather leave it blank than quote a blog.`),
+    card("Tesla, withdrawn, 2025", nf(t.water_withdrawal_m3_manufacturing / 1000 * ML_TO_MGAL) + " M gal", `Freshwater withdrawn for manufacturing, ${nf(t.water_withdrawal_m3_manufacturing / 1000)} ML. This is <b>withdrawal</b>, not consumption, so it is not comparable to the rows above. Giga Berlin consumed about 0.3 million m&sup3; in 2025, down from 0.45 million in 2024. Tesla's report says its water intensity also counts water used to cool AI training clusters.`),
   ].join("");
 }
 

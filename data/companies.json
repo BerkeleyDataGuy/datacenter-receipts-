@@ -85,14 +85,17 @@
     },
     {
       "name": "Tesla (Musk)",
-      "year": null,
-      "electricity_mwh": null,
-      "water_consumption": null,
-      "scope2_location_tco2e": null,
-      "scope2_market_tco2e": null,
-      "source_label": "Impact report (I could not open it)",
+      "year": 2025,
+      "electricity_mwh": 2533769,
+      "electricity_nonrenewable_kwh": 1444849499,
+      "electricity_renewable_kwh": 1088919397,
+      "water_withdrawal_m3_manufacturing": 5447800,
+      "scope1_tco2e": 302000,
+      "scope2_location_tco2e": 837000,
+      "scope2_market_tco2e": 755000,
+      "source_label": "2025 Impact Report (extended version)",
       "source_url": "https://www.tesla.com/impact",
-      "source_note": "Tesla publishes an annual Impact Report, but tesla.com refused automated reading (HTTP 403), so no Tesla figure has been read or entered. Null here means 'not checked', not 'not published'."
+      "source_note": "Read from the PDF '2025-extended-version-tesla-impact-report.pdf', downloaded by the site owner. Scope 1 and 2 table on printed page 191 (assurance: limited, by a third party); energy and water tables on printed page 193; Berlin water on page 50. Electricity is my sum of Tesla's two lines, non-renewable 1,444,849,499 kWh plus renewable 1,088,919,397 kWh, company-wide. Water is freshwater withdrawal for manufacturing only, not consumption. Tesla's own footnote says its electricity figures use a different method than its market-based Scope 2."
     }
   ]
 }

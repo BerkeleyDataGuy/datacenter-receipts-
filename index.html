@@ -25,7 +25,7 @@
       </div>
       <div class="window-body">
         <h1>The companies say their data centers run on 100% renewable power. Their own reports also list a much bigger carbon number.</h1>
-        <p class="lede">I read the sustainability reports from Google, Meta, Microsoft, Amazon and Apple and copied out the electricity, water and emissions numbers. Every figure links to its source. Elon Musk's companies (xAI, SpaceX, Tesla) are here too, but xAI and SpaceX publish no report to read, so for them I used permit records and news.</p>
+        <p class="lede">I read the sustainability reports from Google, Meta, Microsoft, Amazon and Apple and copied out the electricity, water and emissions numbers. Every figure links to its source. Elon Musk's companies are here too. Tesla publishes a report, so it is in the numbers. xAI and SpaceX publish none, so for them I used permit records and news.</p>
         <a role="button" class="cta" href="#gap">See the gap</a>
       </div>
     </div>
@@ -74,7 +74,7 @@
           <div id="scoreTable" role="table" aria-label="Company scorecard" hidden></div>
           <p id="loadError" class="error" role="alert" hidden>The data file did not load. If you opened this page straight from a folder, serve it with a local web server instead (for example, run <code>python -m http.server</code> in this folder).</p>
         </div>
-        <p class="fineprint">Years differ: Google 2025, Meta 2024, Microsoft FY25 (ends June 2025). Google and Microsoft report whole-company numbers, not data centers alone. Google's energy figure is total energy including fuel, not electricity only. Amazon's water number is withdrawal, not consumption. SpaceX and xAI are one row because SpaceX bought xAI, and neither has a report. Tesla is blank because I could not open its report, not because it has none.</p>
+        <p class="fineprint">Years differ: Google 2025, Meta 2024, Microsoft FY25 (ends June 2025), Tesla 2025. Google and Microsoft report whole-company numbers, not data centers alone. Google's energy figure is total energy including fuel, not electricity only. Amazon's water number is withdrawal, not consumption. SpaceX and xAI are one row because SpaceX bought xAI, and neither has a report. Tesla reports for the whole company, and its electricity is my sum of the renewable and non-renewable lines in its report. Its water figure is manufacturing withdrawal only, so it sits in the water section, not in this column.</p>
       </div>
     </div>
   </section>
@@ -136,16 +136,19 @@
               <dt>Permit</dt><dd>Shelby County Health Department permitted 15 gas turbines (Solar SMT-130), up to <b>247 MW</b>, on about July 2, 2025.</dd>
               <dt>Emission limits</dt><dd>Rolling 12 months: 87 tons NOx, 94 tons carbon monoxide, 85 tons VOCs, 73 tons particulates, nearly 14 tons hazardous air pollutants.</dd>
               <dt>Dispute</dt><dd>The Southern Environmental Law Center said xAI had run as many as <b>35</b> turbines without permits, and said it would sue under the Clean Air Act on behalf of the NAACP.</dd>
+              <dt>Water</dt><dd>An xAI engineer told Governing in March 2026 that Colossus's open cooling loop needs <b>3 million gallons a day</b>. That is a stated need, not a metered figure. xAI is building a recycling plant to supply it with treated wastewater instead of drinking water. Construction began in October 2025, and the engineer called the finish date "hazy."</dd>
             </dl>
-            <p class="fineprint">Source: <a href="https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center" rel="noopener">TechCrunch, July 3, 2025</a>.</p>
+            <p class="fineprint">Sources: <a href="https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center" rel="noopener">TechCrunch, July 3, 2025</a>; <a href="https://www.governing.com/resilience/wastewater-will-cool-this-memphis-data-center" rel="noopener">Governing, March 16, 2026</a>. I found no billed or metered water record. Other outlets cite larger single-day figures, but I could not trace them to a utility record, so I left them out.</p>
           </div>
           <div class="fact">
             <h3>Southaven, Mississippi <small class="na">powers Colossus 2</small></h3>
             <dl>
               <dt>Permit</dt><dd>Mississippi regulators approved <b>41</b> gas turbines on March 10, 2026, to power xAI's Colossus 2 data center in Memphis.</dd>
               <dt>Dispute</dt><dd>SELC says up to <b>27</b> unpermitted turbines were already running there, which it says violates the Clean Air Act, and that the permit likely underestimates pollution. Mississippi's agency said the existing turbines have pollution controls. SELC disputes that.</dd>
+              <dt>Power</dt><dd>SELC says the 27 turbines can generate up to <b>495 MW</b>.</dd>
+              <dt>Pollution estimate</dt><dd>SELC and Earthjustice, suing for the NAACP, say the plant could emit more than <b>1,700 tons</b> of nitrogen oxides a year, up to 180 tons of fine particles, 500 tons of carbon monoxide and 19 tons of formaldehyde. They give no regulator document for these numbers. Earthjustice says a federal court denied xAI's motion to dismiss on October 30, 2026.</dd>
             </dl>
-            <p class="fineprint">Source: <a href="https://www.selc.org/press-releases/mississippi-regulators-rubber-stamp-air-permit-for-xai-power-plant-ignoring-overwhelming-public-pushback/" rel="noopener">Southern Environmental Law Center, March 10, 2026</a>. SELC is a party to the dispute.</p>
+            <p class="fineprint">Sources: <a href="https://www.selc.org/press-releases/mississippi-regulators-rubber-stamp-air-permit-for-xai-power-plant-ignoring-overwhelming-public-pushback/" rel="noopener">SELC, March 10, 2026</a>; <a href="https://www.selc.org/news/xai-built-an-illegal-power-plant-to-power-its-data-center/" rel="noopener">SELC, April 14, 2026</a>; <a href="https://earthjustice.org/case/xai-illegal-gas-power-plant-data-center-colossus" rel="noopener">Earthjustice case page</a>. Both groups are parties to the lawsuit, and these are their estimates of what the plant could emit, not measured emissions.</p>
           </div>
           <div class="fact">
             <h3>Terafab <small class="na">Tesla and SpaceX, planned</small></h3>
@@ -167,7 +170,7 @@
             <p class="fineprint">Sources: <a href="https://aljazeera.com/news/2026/2/3/musk-merges-spacex-and-xai-firms-plans-for-space-based-ai-data-centres" rel="noopener">Al Jazeera, February 3, 2026</a>; <a href="https://www.datacenterknowledge.com/business/musk-merges-xai-spacex-in-1-25t-ai-power-play-outlines-space-goals" rel="noopener">Data Center Knowledge, February 3, 2026</a>.</p>
           </div>
         </div>
-        <p class="fineprint"><b>Tesla:</b> it publishes an annual Impact Report with emissions and water data, but tesla.com refused my automated reader, so I have not entered any Tesla figure. That means "not checked", not "not published". <b>xAI:</b> I found no water figure for either site, and the turbine permits cap emissions but are not total electricity use.</p>
+        <p class="fineprint"><b>Tesla:</b> the figures in the scorecard come from its 2025 Impact Report (extended version), which I read from a PDF downloaded from tesla.com. Its Scope 1 and 2 totals are on page 191, with a third-party limited assurance review. The report only describes its data centers in general terms and gives no data center figures, so Tesla's numbers cover the whole company. <b>xAI:</b> the only water number I found is a stated need from an xAI engineer, not a metered figure, and I found none for Southaven. The Memphis permit caps emissions but is not total electricity use.</p>
       </div>
     </div>
   </section>
