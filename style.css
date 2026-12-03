@@ -122,7 +122,6 @@ button,[role=button]{font-size:1rem}
 
 /* live news */
 .news-tabs{margin-bottom:12px}
-.tag{display:inline-block;padding:0 6px;margin-right:4px;border:1px solid #7f2012;border-radius:2px;background:linear-gradient(#f6a994,#e2553d 45%,#c93a22 45%,#e8664a);color:#fff;font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.04em;text-shadow:0 1px 1px rgba(0,0,0,.35);vertical-align:1px}
 .newslist{list-style:none;margin:0;padding:0;border:1px solid #abadb3;background:#fff}
 .newslist li{padding:11px 14px;border-bottom:1px solid #e8edf0;display:grid;gap:3px}
 .newslist li:last-child{border-bottom:0}

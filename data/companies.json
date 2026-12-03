@@ -57,8 +57,9 @@
       "renewable_match_pct_claim": 100,
       "electricity_mwh": null,
       "scope2_location_tco2e": null,
+      "scope2_market_tco2e": 3740000,
       "source_url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
-      "source_note": "2025 Sustainability Report p.14: data centers withdrew 9.4B liters (withdrawal, not consumption; 22% in high/extremely-high stress regions). Report text gave no total electricity MWh; none found."
+      "source_note": "2025 Sustainability Report. p.14: data centers withdrew 9.4B liters (withdrawal, not consumption; 22% in high/extremely-high stress regions). p.8 and the data table on p.46: 'Emissions from Purchased Electricity (Scope 2)' 3.74 MMT CO2e in 2025 (printed to two decimals, so stored as 3,740,000 t); p.8 says 2025 emissions 'were calculated using a market-based method, including the application of Environmental Attribute Credits'. Company-wide, not data-center only. No location-based Scope 2, no total electricity (MWh) and no water consumption figure appear in the report (read by OCR of all 51 pages)."
     },
     {
       "name": "Apple",
@@ -67,10 +68,17 @@
       "all_owned_data_centers_aws_certified": true,
       "renewable_match_pct_claim": 100,
       "corporate_freshwater_replenished_pct": 55,
-      "electricity_mwh": null,
+      "fiscal_year_note": "Apple fiscal year 2025",
+      "electricity_mwh": 3737000,
+      "scope2_location_tco2e": 1140231,
+      "scope2_market_tco2e": 1100,
+      "data_centers_electricity_mwh": 2585000,
+      "data_centers_scope2_location_tco2e": 828456,
+      "water_corporate_facilities_million_gal": 1796,
+      "water_corporate_freshwater_million_gal": 1551,
       "water_consumption": null,
       "source_url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
-      "source_note": "2026 Environmental Progress Report. Qualitative claims only; data-center-specific electricity/water not separated from corporate totals in the text, so numbers left null. 'AWS' here = Alliance for Water Stewardship, not Amazon."
+      "source_note": "2026 Environmental Progress Report, fiscal year 2025, corporate facilities (company-wide, includes data centers, retail and offices). Electricity 3,737 million kWh: p.80 and the p.94 table. Scope 2 location-based 1,140,231 t: p.94 table total. Scope 2 market-based 1,100 t: p.76; p.94 footnote says market-based Scope 2 from purchased electricity is zero and the 1,100 t is purchased steam, heating and cooling. Data centers row on p.94 (includes colocation facilities): 2,585 million kWh and 828,456 t location-based, with per-site rows for the eight owned data centers. Water p.81: corporate facilities total 1,796 million gallons (1,551 freshwater, 218 recycled, 27 other alternative); the report does not say whether this is withdrawal or consumption. Read by OCR of the downloaded PDF, then checked against the page images. 'AWS' here = Alliance for Water Stewardship, not Amazon."
     },
     {
       "name": "SpaceX and xAI (Musk)",
@@ -81,7 +89,7 @@
       "scope2_market_tco2e": null,
       "source_label": "Reporting",
       "source_url": "https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center",
-      "source_note": "SpaceX announced it acquired xAI on Feb 3 2026 (Al Jazeera, Data Center Knowledge), so they are one row. No sustainability or environmental report from SpaceX or xAI was found. Facts come from regulator permits as reported by TechCrunch (Jul 3 2025: Shelby County Health Department, 15 Solar SMT-130 turbines, up to 247 MW) and the Southern Environmental Law Center (Mar 10 2026: Mississippi DEQ approved 41 turbines at Southaven; SELC says up to 27 unpermitted turbines were running). Not company-published."
+      "source_note": "SpaceX announced it acquired xAI on Feb 3 2026 (Al Jazeera, Data Center Knowledge), so they are one row. No sustainability or environmental report from SpaceX or xAI was found. Facts come from regulator permits as reported by TechCrunch (Jul 3 2025: Shelby County Health Department, 15 Solar SMT-130 turbines, up to 247 MW) and the Southern Environmental Law Center (Mar 10 2026: Mississippi DEQ issued an air permit for Southaven, where SELC says xAI plans 41 turbines; SELC says up to 27 unpermitted turbines were running). Not company-published."
     },
     {
       "name": "Tesla (Musk)",

@@ -11,7 +11,7 @@ const READ = {
   "Meta": (c) => ({ short: "Meta", twh: c.electricity_mwh / 1e6, gal: c.water_consumption_megaliters * ML_TO_MGAL }),
   "Microsoft": (c) => ({ short: "Microsoft", twh: c.electricity_mwh / 1e6, gal: c.water_consumption_megaliters * ML_TO_MGAL }),
   "Amazon": (c) => ({ short: "Amazon", twh: null, gal: null }),
-  "Apple": (c) => ({ short: "Apple", twh: null, gal: null }),
+  "Apple": (c) => ({ short: "Apple", twh: c.electricity_mwh / 1e6, twhNote: "corporate facilities", gal: null }),
   "SpaceX and xAI (Musk)": () => ({ short: "SpaceX / xAI", twh: null, gal: null }),
   "Tesla (Musk)": (c) => ({ short: "Tesla", twh: c.electricity_mwh / 1e6, twhNote: "renewable + non-renewable", gal: null }),
 };
@@ -22,14 +22,15 @@ const MATRIX = {
   Meta:      ["y", "y", "y", "y", "y"],
   Microsoft: ["y", "y", "y", "y", "y"],
   Amazon:    ["n", "p", "n", "n", "y"],
-  Apple:     ["n", "n", "n", "n", "y"],
+  Apple:     ["y", "p", "y", "y", "y"],
   "SpaceX / xAI": ["n", "n", "n", "n", "n"],
   Tesla:     ["y", "p", "y", "p", "p"],
 };
 const MATRIX_COLS = ["Total electricity", "Water use", "Location-based Scope 2", "Site-level data", "Claims 100% renewable"];
 const LABEL = { y: "Published", p: "Partial", n: "Not found", u: "Not checked" };
 const MATRIX_NOTE = {
-  Google: "Total energy only, including fuel", Amazon: "Water is withdrawal only",
+  Google: "Total energy only, including fuel", Amazon: "Water is withdrawal only. Scope 2 is market-based only",
+  Apple: "Water is a corporate-facility total, not data centers alone. Its 1,100 t market-based Scope 2 is steam, heating and cooling only",
   "SpaceX / xAI": "No sustainability report found",
   Tesla: "Water is manufacturing withdrawal only. Berlin site water. 100% renewable match at Berlin only, 28% at Texas",
 };
@@ -68,14 +69,15 @@ function renderGap(list) {
 
 function renderWater(list) {
   const by = Object.fromEntries(list.map((c) => [c.name, c]));
-  const g = by["Google (Alphabet)"], m = by.Microsoft, me = by.Meta, a = by.Amazon, t = by["Tesla (Musk)"];
+  const g = by["Google (Alphabet)"], m = by.Microsoft, me = by.Meta, a = by.Amazon, ap = by.Apple, t = by["Tesla (Musk)"];
   const card = (t, big, p) => `<div class="wrow"><h3>${t}</h3><div class="big">${big}</div><p>${p}</p></div>`;
   $("waterGrid").innerHTML = [
     card("Google, consumed, 2025", nf(g.water_consumption_million_gal) + " M gal", `Whole company. Withdrew ${nf(g.water_withdrawal_million_gal)} M gal and returned the rest. It also says it replenishes part of what it uses.`),
-    card("Microsoft, consumed, FY25", nf(m.water_consumption_megaliters * ML_TO_MGAL) + " M gal", `${nf(m.water_consumption_megaliters)} ML consumed. It reports replenishing 14.2 million m&sup3;. <small class="na">Not verified: I read a withdrawal figure of ${nf(m.water_withdrawal_megaliters)} ML from a table that was hard to read, so I am not comparing it to the replenished amount.</small>`),
-    card("Meta, consumed, 2024", nf(me.water_consumption_megaliters * ML_TO_MGAL) + " M gal", `${nf(me.data_centers_water_consumption_megaliters)} ML of that is at data centers. <small class="na">Not verified: Meta's water table was hard to read. The data center and office figures add up to the total, but I did not check them against the original page, or what Meta counts as consumption.</small>`),
+    card("Microsoft, consumed, FY25", nf(m.water_consumption_megaliters * ML_TO_MGAL) + " M gal", `${nf(m.water_consumption_megaliters)} ML consumed. It reports replenishing 14.2 million m&sup3;. <small class="na"></small>`),
+    card("Meta, consumed, 2024", nf(me.water_consumption_megaliters * ML_TO_MGAL) + " M gal", `${nf(me.data_centers_water_consumption_megaliters)} ML of that is at data centers. <small class="na"></small>`),
     card("Amazon, withdrawn, 2025", nf(a.data_center_water_withdrawn_liters / 1e6 * ML_TO_MGAL) + " M gal", `Data centers withdrew 9.4 billion liters. This is <b>withdrawal</b>, not consumption, so it is not comparable to the rows above. 22% came from high-stress regions.`),
-    card("SpaceX / xAI, any measure", "not found", `xAI publishes no water figure and no sustainability report. An xAI engineer told Governing in March 2026 that Colossus's cooling loop needs about 3 million gallons a day, a stated need and not a metered number. <a href="#musk">What is on the public record</a>.`),
+    card("Apple, corporate facilities, FY2025", nf(ap.water_corporate_facilities_million_gal) + " M gal", `Total for all Apple-run facilities, data centers included: ${nf(ap.water_corporate_freshwater_million_gal)} M gal freshwater, plus recycled and other alternative sources. The report does not say whether this is withdrawal or consumption, so it is not comparable to the rows above. Apple says its supply chain is about 99% of its total water footprint, and that is not counted here.`),
+    card("SpaceX / xAI, any measure", "not found", `xAI publishes no water figure and no sustainability report. An xAI engineer told Governing in March 2026 that Colossus's cooling loop needs about 3 million gallons a day, a stated need, not a metered number. <a href="#musk">What is on the public record</a>.`),
     card("Terafab (Tesla and SpaceX), planned", "no volume", `The planned chip plant in Grimes County, Texas would draw from Gibbons Creek Reservoir instead of groundwater, according to SpaceX as reported by Electrek. No volume was stated. Chip plants use a lot of water, so this is worth asking about. <a href="#musk">Details</a>.`),
     card("Tesla, withdrawn, 2025", nf(t.water_withdrawal_m3_manufacturing / 1000 * ML_TO_MGAL) + " M gal", `Freshwater withdrawn for manufacturing, ${nf(t.water_withdrawal_m3_manufacturing / 1000)} ML. This is <b>withdrawal</b>, not consumption, so it is not comparable to the rows above. Giga Berlin consumed about 0.3 million m&sup3; in 2025, down from 0.45 million in 2024. Tesla's report says its water intensity also counts water used to cool AI training clusters.`),
   ].join("");
@@ -93,7 +95,7 @@ function renderSources(list) {
 
 const XAI_PINS = [
   { name: "xAI, Memphis, TN", lat: 35.1495, lon: -90.049, text: "15 gas turbines permitted, up to 247 MW (Jul 2025). SELC says up to 35 ran without permits." },
-  { name: "xAI, Southaven, MS", lat: 34.9889, lon: -90.0126, text: "41 gas turbines approved Mar 2026. SELC says up to 27 ran without permits." },
+  { name: "xAI, Southaven, MS", lat: 34.9889, lon: -90.0126, text: "Air permit issued Mar 2026; SELC says 41 turbines planned. SELC says up to 27 ran without permits." },
   { name: "Terafab, Grimes County, TX (planned)", lat: 30.55, lon: -95.99, text: "Tesla and SpaceX chip plant, site confirmed Aug 2026. Water from Gibbons Creek Reservoir, no volume stated." },
 ];
 
@@ -144,7 +146,7 @@ const LETTER = `Dear [Council Member name],
 
 I am writing as a resident of [your city or county] about the data center proposed or operating in our area ([facility or company name]).
 
-The largest technology companies publish sustainability reports, and the numbers in them are a reason to look closely at local projects. Meta, for example, reports 5.97 million tonnes CO2e of Scope 2 emissions by the location-based method, but only 1,358 tonnes by the market-based method, because it counts renewable certificates bought elsewhere. Microsoft's location-based Scope 2 emissions rose from 9.96 to 12.03 million tonnes in one year. I could not find a total electricity figure in Amazon's report.
+The largest technology companies publish sustainability reports, and the numbers in them are a reason to look closely at local projects. Meta, for example, reports 5.97 million tonnes CO2e of Scope 2 emissions by the location-based method, but only 1,358 tonnes by the market-based method, because it counts renewable certificates bought elsewhere. Microsoft's location-based Scope 2 emissions rose from 9.96 to 12.03 million tonnes in one year.
 
 Before the council approves this project, I ask that it require:
 1. Annual, site-level electricity and water use, published publicly.
@@ -196,7 +198,7 @@ function setupNews() {
       // Busy days can push every Musk story out of the top 10, so make sure the latest few still show.
       const musk = all.slice(10).filter((h) => MUSK_RE.test(h.title)).slice(0, Math.max(0, 3 - top.filter((h) => MUSK_RE.test(h.title)).length));
       const items = [...top, ...musk].sort((a, b) => b.created_at_i - a.created_at_i);
-      $("newsList").innerHTML = items.map((h) => `<li><a href="${esc(h.url)}" rel="noopener">${MUSK_RE.test(h.title) ? '<span class="tag">Musk</span> ' : ""}${esc(h.title)}</a><span class="meta">${esc(new URL(h.url).hostname.replace(/^www\./, ""))} &middot; ${ago(h.created_at)} &middot; <a href="https://news.ycombinator.com/item?id=${esc(h.objectID)}" rel="noopener">${h.points ?? 0} points, ${h.num_comments ?? 0} comments</a></span></li>`).join("") || '<li class="meta">No matching stories in the latest results.</li>';
+      $("newsList").innerHTML = items.map((h) => `<li><a href="${esc(h.url)}" rel="noopener">${esc(h.title)}</a><span class="meta">${esc(new URL(h.url).hostname.replace(/^www\./, ""))} &middot; ${ago(h.created_at)} &middot; <a href="https://news.ycombinator.com/item?id=${esc(h.objectID)}" rel="noopener">${h.points ?? 0} points, ${h.num_comments ?? 0} comments</a></span></li>`).join("") || '<li class="meta">No matching stories in the latest results.</li>';
       $("newsSkeleton").hidden = true; $("newsList").hidden = false;
       $("newsStatus").textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}. Source: Hacker News (hn.algolia.com).`;
     } catch {

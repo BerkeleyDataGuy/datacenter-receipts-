@@ -13,7 +13,7 @@
 
 <header class="nav">
   <a class="brand" href="#top">data_center_receipts</a>
-  <nav><a href="#scorecard">scorecard</a><a href="#gap">the gap</a><a href="#map">map</a><a href="#musk">musk</a><a href="#water">water</a><a href="#news">news</a><a href="#disclosure">disclosure</a><a href="#act">write to your council</a></nav>
+  <nav><a href="#scorecard">scorecard</a><a href="#disclosure">disclosure</a><a href="#water">water</a><a href="#gap">the gap</a><a href="#map">map</a><a href="#musk">musk</a><a href="#act">write to your council</a><a href="#news">news</a></nav>
 </header>
 
 <main id="top">
@@ -24,8 +24,8 @@
         <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
       </div>
       <div class="window-body">
-        <h1>The companies say their data centers run on 100% renewable power. Their own reports also list a much bigger carbon number.</h1>
-        <p class="lede">I read the sustainability reports from Google, Meta, Microsoft, Amazon and Apple and copied out the electricity, water and emissions numbers. Every figure links to its source. Elon Musk's companies are here too. Tesla publishes a report, so it is in the numbers. xAI and SpaceX publish none, so for them I used permit records and news.</p>
+        <h1>Tech Corporation Sustainability Tracker</h1>
+        <p class="lede">By parsing reports from Google, Meta, Microsoft, Amazon, Apple, Tesla, and SpaceX; the corporations' electricity, water and emissions numbers could be used to check their enviormental impact and hold them accountable.</p>
         <a role="button" class="cta" href="#gap">See the gap</a>
       </div>
     </div>
@@ -38,7 +38,7 @@
       <div class="window-body flush">
         <img class="hero-img" src="images/prineville.jpg" width="1600" height="1068" alt="A long, windowless gray data center building behind juniper trees and dry grass in Prineville, Oregon" fetchpriority="high">
       </div>
-      <figcaption class="status-bar"><span class="status-bar-field">Meta data center, Prineville, Oregon. This site reported 498,192 tonnes CO2e of location-based Scope 2 emissions in 2024.</span></figcaption>
+      <figcaption class="status-bar"><span class="status-bar-field">Meta data center at Prineville, Oregon. This site reported 498,192 tonnes CO2e of location-based Scope 2 emissions in 2024.</span></figcaption>
     </figure>
   </section>
 
@@ -67,129 +67,34 @@
       <div class="window-body">
         <div class="block-head">
           <h2>The scorecard</h2>
-          <p>Figures copied from each company's own report. A dash means I could not find that number in the report text, so it is worth asking the company for it.</p>
+          <p>These numbers are parsed from each company's public release. Empty means I wasn't able to get my hands on it due to varying reasons.</p>
         </div>
         <div class="table-wrap">
           <div id="scoreSkeleton" class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div id="scoreTable" role="table" aria-label="Company scorecard" hidden></div>
           <p id="loadError" class="error" role="alert" hidden>The data file did not load. If you opened this page straight from a folder, serve it with a local web server instead (for example, run <code>python -m http.server</code> in this folder).</p>
         </div>
-        <p class="fineprint">Years differ: Google 2025, Meta 2024, Microsoft FY25 (ends June 2025), Tesla 2025. Google and Microsoft report whole-company numbers, not data centers alone. Google's energy figure is total energy including fuel, not electricity only. Amazon's water number is withdrawal, not consumption. SpaceX and xAI are one row because SpaceX bought xAI, and neither has a report. Tesla reports for the whole company, and its electricity is my sum of the renewable and non-renewable lines in its report. Its water figure is manufacturing withdrawal only, so it sits in the water section, not in this column.</p>
+        <p class="fineprint">Years differ: Google 2025, Meta 2024, Microsoft FY25 (ends June 2025), Tesla 2025. Google and Microsoft report whole-company numbers, not data centers alone. Google's energy figure is total energy including fuel, not electricity only. Amazon's water number is withdrawal, not consumption, so it sits in the water section and not in this column. Amazon's Scope 2 figure is market-based only, with no location-based number or total electricity in its report, so it has no gap ratio. Apple's numbers are its fiscal year 2025 for corporate facilities, which include its data centers. Its market-based Scope 2 from electricity is zero, so its 1,100 tonnes is purchased steam, heating and cooling only. Its water total is in the water section because the report does not say whether it is withdrawal or consumption. SpaceX and xAI are one row because SpaceX bought xAI, and neither has a report. Tesla reports for the whole company, and its electricity is my sum of the renewable and non-renewable lines in its report. Its water figure is manufacturing withdrawal only, so it sits in the water section, not in this column.</p>
       </div>
     </div>
   </section>
 
-  <section id="gap" class="block gap">
+  <section id="disclosure" class="block">
     <div class="window glass active">
       <div class="title-bar">
-        <div class="title-bar-text">the_gap.exe</div>
+        <div class="title-bar-text">disclosure.txt</div>
         <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
       </div>
       <div class="window-body">
         <div class="block-head">
-          <h2>Same electricity, two very different carbon numbers</h2>
-          <p>Companies report Scope 2 emissions two ways. <strong>Location-based</strong> counts the carbon in the grid where the data center actually sits. <strong>Market-based</strong> subtracts renewable certificates the company bought, wherever they were generated. Bars are on the same linear scale.</p>
+          <h2>What each company discloses</h2>
+          <p>What each company published, based on the documents I read. "Not found" means the figure was not in those documents, which is a fair thing to ask about.</p>
         </div>
-        <div class="gap-chart" id="gapChart"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="map" class="block">
-    <div class="window glass active">
-      <div class="title-bar">
-        <div class="title-bar-text">map.exe</div>
-        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
-      </div>
-      <div class="window-body">
-        <div class="block-head">
-          <h2>Where the carbon is</h2>
-          <p>Meta is the only company here that reports emissions for each data center. Every one of its 18 owned sites reports <strong>zero</strong> market-based Scope 2 emissions in 2024, and between 5 thousand and 666 thousand tonnes on the location-based method. Bubble size shows location-based tonnes of CO2e.</p>
-        </div>
-        <div class="map-grid">
-          <div class="map-wrap">
-            <div class="map-tabs" role="group" aria-label="Map region"><button type="button" data-view="us">United States</button><button type="button" data-view="eu">Europe</button><button type="button" data-view="world">World</button></div>
-            <div id="sitemap" role="application" aria-label="Map of Meta data centers"></div>
-          </div>
-          <ol class="sitelist" id="siteList" aria-label="Meta data centers ranked by location-based emissions"></ol>
-        </div>
-        <p class="fineprint" id="mapNote">Pin positions are approximate city-level locations I added, not coordinates from Meta. Microsoft also publishes site-level electricity and water, but its table was too jumbled to read reliably, so I have not mapped it yet. Google, Amazon and Apple did not publish site-level figures in the documents I read. The orange pins are Elon Musk's companies: xAI's Memphis-area sites and the planned Terafab chip plant in Texas. They mark permits and plans, not emissions, because I found no emissions figures for them.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="musk" class="block">
-    <div class="window glass active">
-      <div class="title-bar">
-        <div class="title-bar-text">musk_companies.log</div>
-        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
-      </div>
-      <div class="window-body">
-        <div class="block-head">
-          <h2>Elon Musk's companies: xAI, SpaceX, Tesla and Terafab</h2>
-          <p>These companies work together. SpaceX acquired xAI in February 2026, and Tesla and SpaceX are planning the Terafab chip plant. I found no sustainability report from SpaceX or xAI, so there are no company numbers to compare. What exists is permit records, legal filings and news about their power and water plans. These come from regulators and from reporting about them, not from the companies.</p>
-        </div>
-        <div class="facts">
-          <div class="fact">
-            <h3>Memphis, Tennessee <small class="na">Colossus 1</small></h3>
-            <dl>
-              <dt>Permit</dt><dd>Shelby County Health Department permitted 15 gas turbines (Solar SMT-130), up to <b>247 MW</b>, on about July 2, 2025.</dd>
-              <dt>Emission limits</dt><dd>Rolling 12 months: 87 tons NOx, 94 tons carbon monoxide, 85 tons VOCs, 73 tons particulates, nearly 14 tons hazardous air pollutants.</dd>
-              <dt>Dispute</dt><dd>The Southern Environmental Law Center said xAI had run as many as <b>35</b> turbines without permits, and said it would sue under the Clean Air Act on behalf of the NAACP.</dd>
-              <dt>Water</dt><dd>An xAI engineer told Governing in March 2026 that Colossus's open cooling loop needs <b>3 million gallons a day</b>. That is a stated need, not a metered figure. xAI is building a recycling plant to supply it with treated wastewater instead of drinking water. Construction began in October 2025, and the engineer called the finish date "hazy."</dd>
-            </dl>
-            <p class="fineprint">Sources: <a href="https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center" rel="noopener">TechCrunch, July 3, 2025</a>; <a href="https://www.governing.com/resilience/wastewater-will-cool-this-memphis-data-center" rel="noopener">Governing, March 16, 2026</a>. I found no billed or metered water record. Other outlets cite larger single-day figures, but I could not trace them to a utility record, so I left them out.</p>
-          </div>
-          <div class="fact">
-            <h3>Southaven, Mississippi <small class="na">powers Colossus 2</small></h3>
-            <dl>
-              <dt>Permit</dt><dd>Mississippi regulators approved <b>41</b> gas turbines on March 10, 2026, to power xAI's Colossus 2 data center in Memphis.</dd>
-              <dt>Dispute</dt><dd>SELC says up to <b>27</b> unpermitted turbines were already running there, which it says violates the Clean Air Act, and that the permit likely underestimates pollution. Mississippi's agency said the existing turbines have pollution controls. SELC disputes that.</dd>
-              <dt>Power</dt><dd>SELC says the 27 turbines can generate up to <b>495 MW</b>.</dd>
-              <dt>Pollution estimate</dt><dd>SELC and Earthjustice, suing for the NAACP, say the plant could emit more than <b>1,700 tons</b> of nitrogen oxides a year, up to 180 tons of fine particles, 500 tons of carbon monoxide and 19 tons of formaldehyde. They give no regulator document for these numbers. Earthjustice says a federal court denied xAI's motion to dismiss on October 30, 2026.</dd>
-            </dl>
-            <p class="fineprint">Sources: <a href="https://www.selc.org/press-releases/mississippi-regulators-rubber-stamp-air-permit-for-xai-power-plant-ignoring-overwhelming-public-pushback/" rel="noopener">SELC, March 10, 2026</a>; <a href="https://www.selc.org/news/xai-built-an-illegal-power-plant-to-power-its-data-center/" rel="noopener">SELC, April 14, 2026</a>; <a href="https://earthjustice.org/case/xai-illegal-gas-power-plant-data-center-colossus" rel="noopener">Earthjustice case page</a>. Both groups are parties to the lawsuit, and these are their estimates of what the plant could emit, not measured emissions.</p>
-          </div>
-          <div class="fact">
-            <h3>Terafab <small class="na">Tesla and SpaceX, planned</small></h3>
-            <dl>
-              <dt>Plan</dt><dd>A chip plant announced in Austin on March 21, 2026 as a joint effort of Tesla, SpaceX and xAI. On August 6, 2026 the companies confirmed a site in <b>Grimes County, Texas</b>, about an hour northwest of Houston. The first phase is roughly $16.8 billion, with at least 3,000 workers at the finished site.</dd>
-              <dt>Water</dt><dd>SpaceX says it will take water from Gibbons Creek Reservoir instead of local groundwater. No volume was stated.</dd>
-              <dt>Power</dt><dd>No power figure for the plant was stated in the articles I read. The "1 terawatt per year" goal is about compute output, not electricity use.</dd>
-              <dt>Status</dt><dd>Electrek reports that SpaceX's own IPO filing calls Terafab a general framework with no binding commitments.</dd>
-            </dl>
-            <p class="fineprint">Sources: <a href="https://www.tpr.org/economy-and-labor/2026-03-22/elon-musk-announces-large-scale-chip-manufacturing-project-in-austin" rel="noopener">Texas Public Radio, March 22, 2026</a>; <a href="https://electrek.co/2026/08/06/tesla-spacex-terafab-g=" rel="noopener">Electrek, August 6, 2026</a>.</p>
-          </div>
-          <div class="fact">
-            <h3>SpaceX <small class="na">owns xAI</small></h3>
-            <dl>
-              <dt>Deal</dt><dd>Musk announced on February 3, 2026 that SpaceX had acquired xAI. Reuters, citing unnamed sources, valued the combined company at $1.25 trillion.</dd>
-              <dt>Orbital data centers</dt><dd>SpaceX's stated plan is data centers in orbit, with a filing for a constellation of one million satellites. Musk predicts space will have the cheapest AI compute within two to three years. An analyst quoted by Data Center Knowledge questioned where the satellites would go.</dd>
-              <dt>On the ground</dt><dd>Neither article gives a power figure for the Memphis or Southaven sites.</dd>
-            </dl>
-            <p class="fineprint">Sources: <a href="https://aljazeera.com/news/2026/2/3/musk-merges-spacex-and-xai-firms-plans-for-space-based-ai-data-centres" rel="noopener">Al Jazeera, February 3, 2026</a>; <a href="https://www.datacenterknowledge.com/business/musk-merges-xai-spacex-in-1-25t-ai-power-play-outlines-space-goals" rel="noopener">Data Center Knowledge, February 3, 2026</a>.</p>
-          </div>
-        </div>
-        <p class="fineprint"><b>Tesla:</b> the figures in the scorecard come from its 2025 Impact Report (extended version), which I read from a PDF downloaded from tesla.com. Its Scope 1 and 2 totals are on page 191, with a third-party limited assurance review. The report only describes its data centers in general terms and gives no data center figures, so Tesla's numbers cover the whole company. <b>xAI:</b> the only water number I found is a stated need from an xAI engineer, not a metered figure, and I found none for Southaven. The Memphis permit caps emissions but is not total electricity use.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="news" class="block">
-    <div class="window glass active">
-      <div class="title-bar">
-        <div class="title-bar-text">news.feed</div>
-        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
-      </div>
-      <div class="window-body">
-        <div class="block-head">
-          <h2>Latest data center news</h2>
-          <p>Pulled live from Hacker News each time you open this page, then every five minutes while it stays open. Stories about Elon Musk's companies carry a <span class="tag">Musk</span> label. These are links people submitted, not stories I picked or checked.</p>
-        </div>
-        <div class="news-tabs"><button type="button" id="newsRefresh">Refresh</button></div>
-        <div id="newsSkeleton" class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <ol id="newsList" class="newslist" aria-live="polite" hidden></ol>
-        <p id="newsStatus" class="fineprint" role="status"></p>
+        <figure class="banner wide">
+          <img src="images/council-bluffs.jpg" width="1600" height="900" loading="lazy" alt="Aerial view at sunset of a large data center with rooftop cooling units beside a lake in Council Bluffs, Iowa">
+          <figcaption>Google data center, Council Bluffs, Iowa. Google did not publish figures for individual sites in the documents I read.</figcaption>
+        </figure>
+        <div class="matrix" id="matrix"></div>
       </div>
     </div>
   </section>
@@ -214,22 +119,98 @@
     </div>
   </section>
 
-  <section id="disclosure" class="block">
+  <section id="gap" class="block gap">
     <div class="window glass active">
       <div class="title-bar">
-        <div class="title-bar-text">disclosure.txt</div>
+        <div class="title-bar-text">the_gap.exe</div>
         <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
       </div>
       <div class="window-body">
         <div class="block-head">
-          <h2>What each company discloses</h2>
-          <p>What each company published, based on the documents I read. "Not found" means the figure was not in those documents, which is a fair thing to ask about.</p>
+          <h2>Reporting Loop</h2>
+          <p>Companies report Scope 2 emissions two ways. <strong>Location-based</strong> counts the carbon in the grid where the data center actually sits. <strong>Market-based</strong> subtracts renewable certificates the company bought, wherever they were generated. Bars are on the same linear scale. Companies can game the system by reporting their Market-based stats.</p>
         </div>
-        <figure class="banner wide">
-          <img src="images/council-bluffs.jpg" width="1600" height="900" loading="lazy" alt="Aerial view at sunset of a large data center with rooftop cooling units beside a lake in Council Bluffs, Iowa">
-          <figcaption>Google data center, Council Bluffs, Iowa. Google did not publish figures for individual sites in the documents I read.</figcaption>
-        </figure>
-        <div class="matrix" id="matrix"></div>
+        <div class="gap-chart" id="gapChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="block">
+    <div class="window glass active">
+      <div class="title-bar">
+        <div class="title-bar-text">map.exe</div>
+        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+      </div>
+      <div class="window-body">
+        <div class="block-head">
+          <h2>Where the carbon is</h2>
+          <p>Meta and Apple both report emissions for each of their data centers, and Microsoft publishes site-level data too. This map shows Meta's. Every one of its 18 owned sites reports <strong>zero</strong> market-based Scope 2 emissions in 2024, and between 5 thousand and 666 thousand tonnes on the location-based method. Bubble size shows location-based tonnes of CO2e.</p>
+        </div>
+        <div class="map-grid">
+          <div class="map-wrap">
+            <div class="map-tabs" role="group" aria-label="Map region"><button type="button" data-view="us">United States</button><button type="button" data-view="eu">Europe</button><button type="button" data-view="world">World</button></div>
+            <div id="sitemap" role="application" aria-label="Map of Meta data centers"></div>
+          </div>
+          <ol class="sitelist" id="siteList" aria-label="Meta data centers ranked by location-based emissions"></ol>
+        </div>
+        <p class="fineprint" id="mapNote">Pin positions are approximate city-level locations I added, not coordinates from Meta. Microsoft also publishes site-level electricity and water, but its table was too jumbled to read reliably, so I have not mapped it yet. Apple publishes electricity and location-based Scope 2 for each of its eight owned data centers (page 94 of its report), which I have not mapped yet. Google and Amazon did not publish site-level figures in the documents I read. The orange pins are Elon Musk's companies: xAI's Memphis-area sites and the planned Terafab chip plant in Texas. They mark permits and plans, not emissions, because I found no emissions figures for them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="musk" class="block">
+    <div class="window glass active">
+      <div class="title-bar">
+        <div class="title-bar-text">musk_companies.log</div>
+        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+      </div>
+      <div class="window-body">
+        <div class="block-head">
+          <h2>Elon Musk's companies: xAI, SpaceX, Tesla and Terafab</h2>
+          <p>Since there aren't much publicly availble sustainability reports on his companies, it's important to track what's been happening recently to his companies. SpaceX acquired xAI in February 2026, and Tesla and SpaceX are planning the Terafab chip plant.</p>
+        </div>
+        <div class="facts">
+          <div class="fact">
+            <h3>Memphis, Tennessee <small class="na">Colossus 1</small></h3>
+            <dl>
+              <dt>Permit</dt><dd>Shelby County Health Department permitted 15 gas turbines (Solar SMT-130), up to <b>247 MW</b>, on about July 2, 2025.</dd>
+              <dt>Emission limits</dt><dd>Rolling 12 months: 87 tons NOx, 94 tons carbon monoxide, 85 tons VOCs, 73 tons particulates, nearly 14 tons hazardous air pollutants.</dd>
+              <dt>Dispute</dt><dd>The Southern Environmental Law Center said xAI had run as many as <b>35</b> turbines without permits, and said it would sue under the Clean Air Act on behalf of the NAACP.</dd>
+              <dt>Water</dt><dd>An xAI engineer told Governing in March 2026 that Colossus's "open loop" needs <b>3 million gallons a day</b>. That is a stated need, not a metered figure. xAI is building a recycling plant so the data center can use treated wastewater instead of drinking water. Construction began in October 2025, and the engineer called the finish date "hazy."</dd>
+            </dl>
+            <p class="fineprint">Sources: <a href="https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center" rel="noopener">TechCrunch, July 3, 2025</a>; <a href="https://www.governing.com/resilience/wastewater-will-cool-this-memphis-data-center" rel="noopener">Governing, March 16, 2026</a>. I found no billed or metered water record. Other outlets cite larger single-day figures, but I could not trace them to a utility record, so I left them out.</p>
+          </div>
+          <div class="fact">
+            <h3>Southaven, Mississippi <small class="na">powers Colossus 2</small></h3>
+            <dl>
+              <dt>Permit</dt><dd>Mississippi regulators issued xAI an air permit on March 10, 2026. SELC says xAI plans to run <b>41</b> gas turbines there to power its Colossus 2 data center in Memphis.</dd>
+              <dt>Dispute</dt><dd>SELC says up to <b>27</b> unpermitted turbines were already running there, which it says violates the Clean Air Act, and that the permit likely underestimates pollution. Mississippi's agency said the existing turbines have pollution controls. SELC disputes that.</dd>
+              <dt>Power</dt><dd>SELC says the 27 turbines can generate up to <b>495 MW</b>.</dd>
+              <dt>Pollution estimate</dt><dd>SELC and Earthjustice, suing for the NAACP, say the Southaven plant has the potential to emit more than <b>1,700 tons</b> of nitrogen oxides a year. They say the unpermitted turbines could also release up to 180 tons of fine particles, 500 tons of carbon monoxide and 19 tons of formaldehyde a year. Neither page says whether the 1,700 figure includes the 41 permitted turbines, and neither cites a regulator document. Earthjustice says a federal court denied xAI's motion to dismiss on October 30, 2026.</dd>
+            </dl>
+            <p class="fineprint">Sources: <a href="https://www.selc.org/press-releases/mississippi-regulators-rubber-stamp-air-permit-for-xai-power-plant-ignoring-overwhelming-public-pushback/" rel="noopener">SELC, March 10, 2026</a>; <a href="https://www.selc.org/news/xai-built-an-illegal-power-plant-to-power-its-data-center/" rel="noopener">SELC, April 14, 2026</a>; <a href="https://earthjustice.org/case/xai-illegal-gas-power-plant-data-center-colossus" rel="noopener">Earthjustice case page</a>. Both groups are parties to the lawsuit, and these are their estimates of what the plant could emit, not measured emissions.</p>
+          </div>
+          <div class="fact">
+            <h3>Terafab <small class="na">Tesla and SpaceX, planned</small></h3>
+            <dl>
+              <dt>Plan</dt><dd>A chip plant announced in Austin on March 21, 2026 as a joint effort of Tesla, SpaceX and xAI. On August 6, 2026 the companies confirmed a site in <b>Grimes County, Texas</b>, about an hour northwest of Houston. The first phase is roughly $16.8 billion, with at least 3,000 workers at the finished site.</dd>
+              <dt>Water</dt><dd>SpaceX says it will take water from Gibbons Creek Reservoir instead of local groundwater. No volume was stated.</dd>
+              <dt>Power</dt><dd>No power figure for the plant was stated in the articles I read. The "1 terawatt per year" goal is about compute output, not electricity use.</dd>
+              <dt>Status</dt><dd>Electrek reports that SpaceX's own IPO filing calls Terafab a general framework with no binding commitments.</dd>
+            </dl>
+            <p class="fineprint">Sources: <a href="https://www.tpr.org/economy-and-labor/2026-03-22/elon-musk-announces-large-scale-chip-manufacturing-project-in-austin" rel="noopener">Texas Public Radio, March 22, 2026</a>; <a href="https://electrek.co/2026/08/06/tesla-spacex-terafab-g=" rel="noopener">Electrek, August 6, 2026</a>.</p>
+          </div>
+          <div class="fact">
+            <h3>SpaceX <small class="na">owns xAI</small></h3>
+            <dl>
+              <dt>Deal</dt><dd>Musk announced on February 3, 2026 that SpaceX had acquired xAI. Data Center Knowledge reports that Reuters, citing anonymous sources, put the combined company's value at $1.25 trillion.</dd>
+              <dt>Orbital data centers</dt><dd>SpaceX's stated plan is data centers in orbit, with a filing for a constellation of one million satellites. Musk predicts space will have the cheapest AI compute within two to three years. An analyst quoted by Data Center Knowledge questioned where the satellites would go.</dd>
+              <dt>On the ground</dt><dd>Neither article gives a power figure for the Memphis or Southaven sites.</dd>
+            </dl>
+            <p class="fineprint">Sources: <a href="https://aljazeera.com/news/2026/2/3/musk-merges-spacex-and-xai-firms-plans-for-space-based-ai-data-centres" rel="noopener">Al Jazeera, February 3, 2026</a>; <a href="https://www.datacenterknowledge.com/business/musk-merges-xai-spacex-in-1-25t-ai-power-play-outlines-space-goals" rel="noopener">Data Center Knowledge, February 3, 2026</a>.</p>
+          </div>
+        </div>
+        <p class="fineprint"><b>Tesla:</b> the figures in the scorecard come from its 2025 Impact Report (extended version), which I read from a PDF downloaded from tesla.com. Its Scope 1 and 2 totals are on page 191, with a third-party limited assurance review. The report only describes its data centers in general terms and gives no data center figures, so Tesla's numbers cover the whole company. <b>xAI:</b> the only water number I found is a stated need from an xAI engineer, not a metered figure, and I found none for Southaven. The Memphis permit caps emissions but is not total electricity use.</p>
       </div>
     </div>
   </section>
@@ -272,6 +253,25 @@
             <li><b>Ask what happens to your power bill</b> if the facility's demand outgrows the grid.</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="block">
+    <div class="window glass active">
+      <div class="title-bar">
+        <div class="title-bar-text">news.feed</div>
+        <div class="title-bar-controls" aria-hidden="true"><button tabindex="-1" aria-label="Minimize"></button><button tabindex="-1" aria-label="Maximize"></button><button tabindex="-1" aria-label="Close"></button></div>
+      </div>
+      <div class="window-body">
+        <div class="block-head">
+          <h2>Latest data center news</h2>
+          <p>Pulled live from Hacker News each time you open this page, then every five minutes while it stays open. These are links people submitted, not stories I picked or checked.</p>
+        </div>
+        <div class="news-tabs"><button type="button" id="newsRefresh">Refresh</button></div>
+        <div id="newsSkeleton" class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <ol id="newsList" class="newslist" aria-live="polite" hidden></ol>
+        <p id="newsStatus" class="fineprint" role="status"></p>
       </div>
     </div>
   </section>
